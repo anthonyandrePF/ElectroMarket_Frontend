@@ -152,21 +152,7 @@
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
 }
 
-/* 🪟 Modal Glass */
-.modal-overlay {
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(12px);
-}
-
-.modal-content {
-    background: rgba(25, 30, 50, 0.8);
-    border: 1px solid rgba(0, 255, 255, 0.25);
-    border-radius: 16px;
-    box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
-    color: #e0e6f0;
-}
-
-/* 📋 Formularios */
+/* 🪟 Modal Glass — Estilos básicos */
 .form-group label {
     color: #a0acc5;
 }
@@ -183,40 +169,6 @@
     outline: none;
     border-color: #00ffff;
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
-}
-
-/* ✅ Botones del modal */
-.btn-confirm {
-    background: rgba(0, 255, 150, 0.15);
-    color: #00ffb2;
-    border: 1px solid rgba(0, 255, 150, 0.4);
-}
-
-.btn-cancel {
-    background: rgba(255, 255, 255, 0.05);
-    color: #b0b8c5;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.btn-confirm:hover, .btn-cancel:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
-}
-
-/* 📸 Grid de imágenes */
-.images-grid {
-    gap: 20px;
-}
-
-.image-item {
-    background: rgba(30, 35, 55, 0.6);
-    border: 1px solid rgba(0, 255, 255, 0.15);
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.05);
-    border-radius: 10px;
-}
-
-.image-item img {
-    border-radius: 6px;
 }
 
 /* 🌀 Loading */
@@ -236,27 +188,6 @@
 
 /* 💠 TÍTULO GESTIÓN DE PRODUCTOS — Neón animado */
 .productos-titulo {
-    /* Botón Crear Producto */
-.btn-crear-producto {
-    display: block;
-    margin: 0 auto 25px;
-    padding: 12px 25px;
-    background: rgba(0, 255, 150, 0.15);
-    color: #00ffb2;
-    border: 1px solid rgba(0, 255, 150, 0.4);
-    border-radius: 12px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(8px);
-}
-
-.btn-crear-producto:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 20px rgba(0, 255, 150, 0.3);
-    background: rgba(0, 255, 150, 0.25);
-}
     font-size: 2rem;
     font-weight: 700;
     color: #00e0ff;
@@ -278,6 +209,29 @@
     transform: scale(1.05);
 }
 
+/* Botón Crear Producto */
+.btn-crear-producto {
+    display: block;
+    margin: 0 auto 25px;
+    padding: 12px 25px;
+    background: rgba(0, 255, 150, 0.15);
+    color: #00ffb2;
+    border: 1px solid rgba(0, 255, 150, 0.4);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.btn-crear-producto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0, 255, 150, 0.3);
+    background: rgba(0, 255, 150, 0.25);
+}
+
+
 /* ✨ Animación de respiración del brillo */
 @keyframes tituloPulse {
     0% {
@@ -288,4 +242,479 @@
         text-shadow: 0 0 14px rgba(0, 255, 255, 0.8),
                      0 0 30px rgba(0, 255, 255, 0.5);
     }
+}
+
+
+/* ═══════════════════════════════════════════════════════════ */
+/* 🎯 MODAL OVERLAY — Fondos oscuros para todos los modales */
+/* ═══════════════════════════════════════════════════════════ */
+.modal-overlay,
+.modal-overlay-edit {
+  position: fixed !important;
+  inset: 0 !important;
+  /* width: 100vw !important;
+  height: 100vh !important; */
+  background: rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(8px) !important;
+  display: flex !important;
+  /* align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important; */
+  padding: 20px !important;
+  /* box-sizing: border-box !important;
+  overflow-y: auto !important; */
+}
+
+/* ═══════════════════════════════════════════════════════════ */
+/* MODALES PARA CREAR Y EDITAR PRODUCTOS */
+/* ═══════════════════════════════════════════════════════════ */
+.modal-content-edit,
+.modal-content.large-modal {
+  position: relative;
+  width: 95%;
+  max-width: 1100px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: rgba(25, 30, 50, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.25);
+  animation: modalSlideIn 0.3s ease-out;
+  margin: auto;
+}
+
+/* Responsivo para pantallas pequeñas */
+@media (max-width: 768px) {
+  .modal-content-edit,
+  .modal-content.large-modal {
+    width: 100%;
+    max-width: calc(100vw - 40px);
+    max-height: 85vh;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content-edit,
+  .modal-content.large-modal {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════ */
+/* TÍTULOS Y SECCIONES DE MODALES */
+/* ═══════════════════════════════════════════════════════════ */
+.modal-content-edit h3,
+.modal-content.large-modal h3 {
+  color: #00e0ff;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+  border-bottom: 2px solid rgba(0, 255, 255, 0.2);
+  padding-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .modal-content-edit h3,
+  .modal-content.large-modal h3 {
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════ */
+/* SECCIONES DE FORMULARIO */
+/* ═══════════════════════════════════════════════════════════ */
+.modal-content-edit .form-section,
+.modal-content.large-modal .form-section {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: rgba(30, 35, 55, 0.6);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.modal-content-edit .form-section h4,
+.modal-content.large-modal .form-section h4 {
+  color: #00ffb2;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+.modal-content-edit .form-row,
+.modal-content.large-modal .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .modal-content-edit .form-row,
+  .modal-content.large-modal .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modal-content-edit .form-group,
+.modal-content.large-modal .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-content-edit .form-group label,
+.modal-content.large-modal .form-group label {
+  color: #a0acc5;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.modal-content-edit .form-group input,
+.modal-content-edit .form-group textarea,
+.modal-content-edit .form-group select,
+.modal-content.large-modal .form-group input,
+.modal-content.large-modal .form-group textarea,
+.modal-content.large-modal .form-group select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  color: #e0e6f0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.modal-content-edit .form-group input:focus,
+.modal-content-edit .form-group textarea:focus,
+.modal-content-edit .form-group select:focus,
+.modal-content.large-modal .form-group input:focus,
+.modal-content.large-modal .form-group textarea:focus,
+.modal-content.large-modal .form-group select:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════ */
+/* SECCIÓN DE IMÁGENES */
+/* ═══════════════════════════════════════════════════════════ */
+.modal-content-edit .existing-images-section,
+.modal-content.large-modal .existing-images-section {
+  margin-top: 16px;
+}
+
+.modal-content-edit .existing-images-section h5,
+.modal-content.large-modal .existing-images-section h5 {
+  color: #00ffb2;
+  margin-bottom: 12px;
+}
+
+.modal-content-edit .images-grid,
+.modal-content.large-modal .images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .modal-content-edit .images-grid,
+  .modal-content.large-modal .images-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+.modal-content-edit .image-item,
+.modal-content.large-modal .image-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(20, 25, 40, 0.8);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-content-edit .image-item:hover,
+.modal-content.large-modal .image-item:hover {
+  border-color: rgba(0, 255, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+.modal-content-edit .image-preview,
+.modal-content.large-modal .image-preview {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-content-edit .image-info,
+.modal-content.large-modal .image-info {
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+}
+
+.modal-content-edit .image-index,
+.modal-content.large-modal .image-index {
+  color: #a0acc5;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.modal-content-edit .badge-principal,
+.modal-content.large-modal .badge-principal {
+  background: rgba(0, 255, 150, 0.2);
+  color: #00ffb2;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.modal-content-edit .image-actions,
+.modal-content.large-modal .image-actions {
+  padding: 6px 8px;
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(0, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+.modal-content-edit .btn-set-main,
+.modal-content-edit .btn-delete,
+.modal-content.large-modal .btn-set-main,
+.modal-content.large-modal .btn-delete {
+  flex: 1;
+  min-width: 70px;
+  padding: 5px 8px;
+  font-size: 0.75rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.modal-content-edit .btn-set-main,
+.modal-content.large-modal .btn-set-main {
+  background: rgba(0, 200, 255, 0.15);
+  color: #00c8ff;
+  border: 1px solid rgba(0, 200, 255, 0.3);
+}
+
+.modal-content-edit .btn-set-main:hover,
+.modal-content.large-modal .btn-set-main:hover {
+  background: rgba(0, 200, 255, 0.25);
+  box-shadow: 0 0 10px rgba(0, 200, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.modal-content-edit .btn-delete,
+.modal-content.large-modal .btn-delete {
+  background: rgba(255, 100, 100, 0.15);
+  color: #ff6666;
+  border: 1px solid rgba(255, 100, 100, 0.3);
+}
+
+.modal-content-edit .btn-delete:hover,
+.modal-content.large-modal .btn-delete:hover {
+  background: rgba(255, 100, 100, 0.25);
+  box-shadow: 0 0 10px rgba(255, 100, 100, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════════════ */
+/* SECCIÓN DE URL DE IMAGEN */
+/* ═══════════════════════════════════════════════════════════ */
+.modal-content-edit .image-url-section,
+.modal-content.large-modal .image-url-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(20, 25, 40, 0.6);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.modal-content-edit .image-url-section h5,
+.modal-content.large-modal .image-url-section h5 {
+  color: #00ffb2;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.modal-content-edit .url-input-group,
+.modal-content.large-modal .url-input-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .modal-content-edit .url-input-group,
+  .modal-content.large-modal .url-input-group {
+    flex-direction: column;
+  }
+}
+
+.modal-content-edit .url-input,
+.modal-content.large-modal .url-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  color: #e0e6f0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  min-width: 0;
+}
+
+.modal-content-edit .url-input:focus,
+.modal-content.large-modal .url-input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.modal-content-edit .btn-secondary,
+.modal-content.large-modal .btn-secondary {
+  background: rgba(100, 200, 255, 0.15);
+  color: #64c8ff;
+  border: 1px solid rgba(100, 200, 255, 0.3);
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.modal-content-edit .btn-secondary:hover,
+.modal-content.large-modal .btn-secondary:hover {
+  background: rgba(100, 200, 255, 0.25);
+  box-shadow: 0 0 12px rgba(100, 200, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.modal-content-edit .url-help,
+.modal-content.large-modal .url-help {
+  display: block;
+  color: #8090a0;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.modal-content-edit .no-images-message,
+.modal-content.large-modal .no-images-message {
+  color: #8090a0;
+  text-align: center;
+  padding: 20px;
+  background: rgba(20, 25, 40, 0.6);
+  border-radius: 10px;
+  border-left: 3px solid rgba(255, 100, 100, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════ */
+/* BOTONES DE ACCIONES (Guardar/Cancelar) */
+/* ═══════════════════════════════════════════════════════════ */
+.modal-content-edit .modal-actions,
+.modal-content.large-modal .modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .modal-content-edit .modal-actions,
+  .modal-content.large-modal .modal-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.modal-content-edit .btn-confirm,
+.modal-content-edit .btn-cancel,
+.modal-content.large-modal .btn-confirm,
+.modal-content.large-modal .btn-cancel {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  min-width: 120px;
+}
+
+@media (max-width: 600px) {
+  .modal-content-edit .btn-confirm,
+  .modal-content-edit .btn-cancel,
+  .modal-content.large-modal .btn-confirm,
+  .modal-content.large-modal .btn-cancel {
+    padding: 10px 16px;
+    font-size: 0.95rem;
+  }
+}
+
+.modal-content-edit .btn-confirm,
+.modal-content.large-modal .btn-confirm {
+  background: rgba(0, 255, 150, 0.15);
+  color: #00ffb2;
+  border: 1px solid rgba(0, 255, 150, 0.4);
+}
+
+.modal-content-edit .btn-confirm:hover:not(:disabled),
+.modal-content.large-modal .btn-confirm:hover:not(:disabled) {
+  background: rgba(0, 255, 150, 0.25);
+  box-shadow: 0 0 20px rgba(0, 255, 150, 0.3);
+  transform: translateY(-2px);
+}
+
+.modal-content-edit .btn-cancel,
+.modal-content.large-modal .btn-cancel {
+  background: rgba(255, 255, 255, 0.05);
+  color: #b0b8c5;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.modal-content-edit .btn-cancel:hover,
+.modal-content.large-modal .btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  transform: translateY(-2px);
 }

@@ -1,0 +1,322 @@
+/* ========================== */
+/* CONTENEDOR GENERAL */
+/* ========================== */
+.marcas-container {
+  padding: 20px;
+  max-width: 1050px;
+  margin: auto;
+  font-family: "Segoe UI", sans-serif;
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #00e0ff;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+/* ========================== */
+/* BOTÓN CREAR */
+/* ========================== */
+.btn-crear {
+  background: rgba(0, 255, 150, 0.15);
+  color: #00ffb2;
+  border: 1px solid rgba(0, 255, 150, 0.4);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+}
+
+.btn-crear:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(0, 255, 150, 0.3);
+  background: rgba(0, 255, 150, 0.25);
+}
+
+/* Buscador para marcas */
+.marcas-search {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e0e6f0;
+  min-width: 300px;
+  transition: all 0.3s ease;
+}
+
+.marcas-search:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ========================== */
+/* TABLA */
+/* ========================== */
+.tabla-marcas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabla-marcas thead {
+  background: rgba(0, 255, 255, 0.1);
+  color: #00e0ff;
+  border-bottom: 2px solid rgba(0, 255, 255, 0.25);
+}
+
+.tabla-marcas th, 
+.tabla-marcas td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+  color: #e0e6f0;
+}
+
+.tabla-marcas tr:hover td {
+  background-color: rgba(0, 255, 255, 0.05);
+}
+
+/* ========================== */
+/* BOTONES DE ACCIÓN */
+/* ========================== */
+.btn-editar, .btn-delete {
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border: 1px solid;
+}
+
+.btn-editar {
+  background: rgba(255, 200, 0, 0.15);
+  color: #ffd24c;
+  border-color: rgba(255, 200, 0, 0.4);
+}
+
+.btn-editar:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(255, 200, 0, 0.3);
+}
+
+.btn-delete {
+  background: rgba(255, 100, 100, 0.15);
+  color: #ff6666;
+  border-color: rgba(255, 100, 100, 0.4);
+}
+
+.btn-delete:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(255, 100, 100, 0.3);
+}
+
+/* ========================== */
+/* OVERLAY (FONDO OSCURO) */
+/* ========================== */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  box-sizing: border-box;
+  animation: fade-in 0.2s ease-in-out;
+}
+
+/* Animación */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ========================== */
+/* MODAL FORMULARIO */
+/* ========================== */
+.modal-form-card {
+  background: rgba(25, 30, 50, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  padding: 30px;
+  width: 95%;
+  max-width: 500px;
+  max-height: 85vh;
+  border-radius: 14px;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.35);
+  animation: slide-up 0.25s ease-out;
+  overflow-y: auto;
+  z-index: 10000;
+  position: relative;
+  margin: auto;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-form-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #00e0ff;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+.modal-form .form-group {
+  margin-bottom: 12px;
+}
+
+.modal-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #a0acc5;
+}
+
+.modal-form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 6px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e0e6f0;
+  transition: all 0.3s ease;
+}
+
+.modal-form input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn-save {
+  background: rgba(0, 255, 150, 0.15);
+  color: #00ffb2;
+  border: 1px solid rgba(0, 255, 150, 0.4);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 255, 150, 0.3);
+  background: rgba(0, 255, 150, 0.25);
+}
+
+.btn-close {
+  background: rgba(255, 255, 255, 0.05);
+  color: #b0b8c5;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
+}
+
+/* ========================== */
+/* ESTILOS DE ERROR */
+/* ========================== */
+.input-error {
+  border: 2px solid #ff6666 !important;
+  background-color: rgba(255, 100, 100, 0.1) !important;
+}
+
+.error-message {
+  display: block;
+  color: #ff6666;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ========================== */
+/* MODAL DE ELIMINAR */
+/* ========================== */
+.modal-delete-card {
+  background: rgba(25, 30, 50, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  padding: 30px;
+  width: 95%;
+  max-width: 500px;
+  max-height: 85vh;
+  border-radius: 14px;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.35);
+  animation: slide-up 0.25s ease-out;
+  overflow-y: auto;
+  z-index: 10000;
+  position: relative;
+  margin: auto;
+}
+
+.modal-delete-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #ff6666;
+  text-shadow: 0 0 8px rgba(255, 100, 100, 0.4);
+}
+
+.modal-delete-card p {
+  margin-bottom: 20px;
+  color: #e0e6f0;
+}
+
+.btn-delete-confirm {
+  background: rgba(255, 100, 100, 0.15);
+  color: #ff6666;
+  border: 1px solid rgba(255, 100, 100, 0.4);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-delete-confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(255, 100, 100, 0.3);
+  background: rgba(255, 100, 100, 0.25);
+}
+
+.mensaje-carga, .mensaje-error {
+  padding: 15px;
+  text-align: center;
+  margin: 20px 0;
+  border-radius: 6px;
+  color: #e0e6f0;
+}
+
+.mensaje-error {
+  background: rgba(255, 100, 100, 0.15);
+  border: 1px solid rgba(255, 100, 100, 0.3);
+}
+

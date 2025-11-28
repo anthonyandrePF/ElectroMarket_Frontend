@@ -118,6 +118,15 @@
   min-height: 440px;
 }
 
+/* ⚠️ Sección de productos bajo stock */
+.bajo-stock-section {
+  width: 100%;
+  max-width: 1600px;
+  margin: 2rem auto 0;
+  padding: 0 2.5rem;
+  box-sizing: border-box;
+}
+
 /* 📱 Responsivo */
 @media (max-width: 1200px) {
   .charts-section {
@@ -128,6 +137,10 @@
   .chart-container,
   .table-container {
     padding: 2rem;
+  }
+
+  .bajo-stock-section {
+    padding: 0 2rem;
   }
 }
 
@@ -141,6 +154,10 @@
   .table-container {
     padding: 1.8rem;
     border-radius: 18px;
+  }
+
+  .bajo-stock-section {
+    padding: 0 1.5rem;
   }
 }
 

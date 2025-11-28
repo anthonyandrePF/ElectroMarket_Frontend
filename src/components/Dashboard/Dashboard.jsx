@@ -3,6 +3,7 @@ import { dashboardService } from '../../services/dashboardService';
 import MetricCard from './MetricCard';
 import VentasChart from './VentasChart';
 import ProductosTable from './ProductosTable';
+import ProductosBajoStockTable from './ProductosBajoStockTable';
 import './Dashboard.css';
 
 const Dashboard = () => {
@@ -10,6 +11,7 @@ const Dashboard = () => {
   const [ventasPorMes, setVentasPorMes] = useState([]);
   const [ventasPorDia, setVentasPorDia] = useState([]);
   const [productosMasVendidos, setProductosMasVendidos] = useState([]);
+  const [productosBajoStock, setProductosBajoStock] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -21,12 +23,14 @@ const Dashboard = () => {
           resumenData,
           ventasMesData,
           ventasDiaData,
-          productosData
+          productosData,
+          productosBajoStockData
         ] = await Promise.all([
           dashboardService.getResumen(),
           dashboardService.getVentasPorMes(),
           dashboardService.getVentasPorDia(),
-          dashboardService.getProductosMasVendidos()
+          dashboardService.getProductosMasVendidos(),
+          dashboardService.getProductosBajoStock()
         ]);
 
         console.log('📊 RESUMEN:', resumenData);
@@ -37,6 +41,7 @@ const Dashboard = () => {
         setVentasPorMes(ventasMesData);
         setVentasPorDia(ventasDiaData);
         setProductosMasVendidos(productosData);
+        setProductosBajoStock(productosBajoStockData);
       } catch (err) {
         console.error('❌ Error al cargar dashboard:', err);
         setError('Error al cargar los datos del dashboard: ' + (err.message || 'Error desconocido'));
@@ -152,6 +157,10 @@ const Dashboard = () => {
           <div className="table-container">
             <ProductosTable productos={productosMasVendidos} />
           </div>
+        </section>
+
+        <section className="bajo-stock-section">
+          <ProductosBajoStockTable productos={productosBajoStock} />
         </section>
       </div>
     </div>

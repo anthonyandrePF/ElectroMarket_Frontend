@@ -124,7 +124,7 @@ body, html {
 }
 
 .logout-btn {
-  background: #00bcd4;
+  background: #d80b0b;
   color: #fff;
   border: none;
   padding: 0.6rem 1.3rem;
@@ -132,12 +132,12 @@ body, html {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 0 8px #00ffff;
+  box-shadow: 0 0 8px #c23131;
 }
 
 .logout-btn:hover {
-  background: #0284c7;
-  box-shadow: 0 0 15px #00e5ff;
+  background: #c92914;
+  box-shadow: 0 0 15px #c73030;
   transform: scale(1.07);
 }
 

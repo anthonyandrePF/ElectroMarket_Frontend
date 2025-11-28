@@ -101,6 +101,61 @@
   font-weight: 600;
 }
 
+/* Estilos para niveles de stock */
+.stock-critico {
+  color: #ef4444 !important;
+  font-weight: 700;
+}
+
+.stock-critico .stock-badge {
+  background: rgba(239, 68, 68, 0.2);
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+  animation: pulse 2s infinite;
+}
+
+.stock-bajo {
+  color: #f59e0b !important;
+  font-weight: 600;
+}
+
+.stock-bajo .stock-badge {
+  background: rgba(245, 158, 11, 0.2);
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+}
+
+.stock-medio {
+  color: #fcd34d !important;
+  font-weight: 600;
+}
+
+.stock-medio .stock-badge {
+  background: rgba(252, 211, 77, 0.2);
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(252, 211, 77, 0.5);
+  text-shadow: 0 0 10px rgba(252, 211, 77, 0.5);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.category, .brand {
+  color: #aeeaff;
+  font-size: 0.9rem;
+}
+
 .revenue {
   text-align: right;
   color: #10b981;

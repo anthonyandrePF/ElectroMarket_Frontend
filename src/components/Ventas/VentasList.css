@@ -70,6 +70,61 @@
   transition: background 0.3s ease;
 }
 
+/* Badges de estado para ventas */
+.badge-venta {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+}
+.badge-venta.entregado { background: linear-gradient(180deg,#2ecc71,#27ae60); }
+.badge-venta.encamino { background: linear-gradient(180deg,#00d2ff,#008cff); }
+.badge-venta.pendiente { background: linear-gradient(180deg,#f39c12,#d35400); }
+
+/* Select y botón actualizar */
+.ventas-table select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background: #1f2a35;
+  color: #e6fbff;
+  margin-right: 8px;
+}
+
+/* Fila de filtro encima de la tabla */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px 0;
+}
+
+.filter-row label {
+  color: #c8f7ff;
+  font-weight: 600;
+}
+
+.filter-row select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #12202a;
+  color: #e6fbff;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.btn-actualizar {
+  background: #00c46a;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-actualizar:hover { opacity: 0.9; transform: translateY(-1px); }
+
 /* === BOTONES === */
 .btn-ver,
 .btn-volver {
@@ -128,4 +183,12 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+
+/* Contenedor de acciones (select + botones) */
+.acciones-container {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* separa los elementos de forma uniforme */
 }

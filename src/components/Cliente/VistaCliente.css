@@ -1,0 +1,295 @@
+/* === FUENTE Y BASE === */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap");
+
+.vista-cliente, body, html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+
+  /* FONDO ANIMADO COMO ADMIN */
+  background: linear-gradient(120deg, #020617, #1e3a8a, #1e40af);
+  background-size: 300% 300%;
+  animation: moveBackground 10s ease infinite;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* === FONDO ANIMADO === */
+@keyframes moveBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================================= */
+/* ========================   HEADER   ========================== */
+/* ============================================================= */
+
+.cliente-header {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+  padding: 1.2rem 0;
+  color: #fff;
+
+  animation: fadeDown 0.3s ease;
+
+  /* Evita que botones desaparezcan */
+  will-change: transform;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+
+
+.cliente-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cliente-brand h1 {
+  font-family: "Orbitron", sans-serif;
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #00ffff, 0 0 16px rgba(0, 255, 255, 0.6);
+  color: #e0f7ff;
+  animation: glowPulse 3s infinite ease-in-out;
+  cursor: pointer;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.cliente-brand h1:hover {
+  transform: scale(1.15);
+  text-shadow: 0 0 20px #00ffff, 0 0 35px cyan;
+}
+
+.cliente-brand p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Animación del título */
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 0 0 10px #00ffff, 0 0 25px rgba(0, 255, 255, 0.4);
+  }
+  50% {
+    text-shadow: 0 0 18px #00e5ff, 0 0 40px rgba(0, 255, 255, 0.8);
+  }
+}
+
+/* ============================================================= */
+/* =====================   INFO USUARIO   ======================= */
+/* ============================================================= */
+
+.cliente-info {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 1rem;
+  font-weight: 500;
+  color: #fff;
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+  justify-content: flex-end;
+  width: auto;
+}
+
+.cliente-saludo {
+  white-space: nowrap;
+  font-size: 1rem;
+  margin: 0;
+  flex-shrink: 0;
+  display: inline-block;
+  line-height: 1.5;
+}
+
+/* Perfil dropdown */
+.perfil-dropdown {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+/* Botón blanco destacado */
+.perfil-btn{background:#ffffff;color:#0b1220;border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,23,0.12);transition:transform .18s ease,box-shadow .18s ease}
+.perfil-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(2,6,23,0.18)}
+
+/* Menu blanco con botones claros */
+.perfil-menu{position:absolute;right:0;top:56px;background:#ffffff;border-radius:10px;padding:6px;min-width:220px;box-shadow:0 14px 40px rgba(2,6,23,0.2);border:1px solid rgba(11,18,32,0.06);z-index:150}
+.perfil-item{display:block;width:100%;text-align:left;background:transparent;border:none;padding:10px 12px;border-radius:8px;color:#0b1220;cursor:pointer;font-weight:700}
+.perfil-item:hover{background:rgba(2,6,23,0.03)}
+.perfil-logout{background:#d80b0b;color:#fff;border-radius:8px;padding:10px 12px;margin:6px 0;font-weight:800}
+.perfil-logout:hover{background:#c92a1a}
+.mobile-hide{display:none}
+
+.btn-logout {
+  background: #d80b0b;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.3rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px #c23131;
+}
+
+.btn-logout:hover {
+  background: #c92914;
+  box-shadow: 0 0 15px #c73030;
+  transform: scale(1.07);
+}
+
+/* ============================================================= */
+/* ========================   NAVBAR   ========================== */
+/* ============================================================= */
+
+.cliente-nav {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.nav-btn {
+  will-change: transform, opacity;
+}
+
+.nav-btn {
+  background-color: white;
+  color: #000;
+  border: 2px solid cyan;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px cyan;
+  background-color: #e0ffff;
+}
+
+/* activo */
+.nav-btn.active {
+  background-color: cyan;
+  color: #000;
+  box-shadow: 0 0 20px cyan;
+}
+
+/* ============================================================= */
+/* ======================== MAIN CONTENT ======================== */
+/* ============================================================= */
+
+.cliente-main {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+  transition: all 0.4s ease;
+  animation: fadeIn 1s ease forwards;
+}
+
+.cliente-main:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.45);
+}
+
+/* ============================================================= */
+/* ======================== ANIMACIONES ========================= */
+/* ============================================================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* ============================================================= */
+/* ======================== RESPONSIVE ========================== */
+/* ============================================================= */
+
+@media (max-width: 768px) {
+  .cliente-header-content {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .cliente-info {
+    flex-direction: row !important;
+    justify-content: center;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+  
+  .cliente-saludo {
+    display: inline-block !important;
+  }
+  
+  .perfil-dropdown {
+    display: inline-block !important;
+  }
+
+  .cliente-nav {
+    justify-content: center;
+    padding: 0 0.5rem 1rem;
+  }
+
+  .nav-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  .cliente-main {
+    padding: 1rem 0.8rem;
+  }
+}
+
+@media (max-width:600px){
+  .mobile-hide{display:none}
+}
+
+.nav-btn {
+  position: relative;
+}
+
+/* Badge estilo círculo rojo */
+.badge-carrito {
+  background: red;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 50%;
+  font-size: 12px;
+  margin-left: 6px;
+  font-weight: bold;
+}

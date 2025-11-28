@@ -1,0 +1,209 @@
+/* === ESTILOS PARA REGISTRO DE CLIENTE === */
+
+.cliente-registro {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.registro-container {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+  padding: 2.5rem;
+  max-width: 500px;
+  width: 100%;
+  margin: 2rem auto;
+  animation: fadeIn 0.5s ease;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+}
+
+.registro-container h2 {
+  font-family: "Orbitron", sans-serif;
+  color: #e0f7ff;
+  text-align: center;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 8px #00ffff;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  color: #e2e8f0;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.form-group .input-error {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 12px rgba(255, 107, 107, 0.35);
+}
+
+.form-group .field-error {
+  display: block;
+  margin-top: 0.4rem;
+  color: #ff7b7b;
+  font-size: 0.85rem;
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #00ffff, #0099cc);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+  margin-top: 1rem;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+  background: linear-gradient(135deg, #00e5ff, #0088bb);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid #dc3545;
+  color: #ff6b6b;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  text-align: center;
+  animation: shake 0.5s ease;
+}
+
+.success-message {
+  background: rgba(40, 167, 69, 0.2);
+  border: 1px solid #28a745;
+  color: #51cf66;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.switch-auth {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: #e2e8f0;
+}
+
+.switch-auth p {
+  margin: 0;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: #00ffff;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  padding: 0;
+  margin-left: 0.5rem;
+}
+
+.link-button:hover {
+  color: #00e5ff;
+  text-shadow: 0 0 8px #00ffff;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* Scrollbar personalizado */
+.registro-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.registro-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.registro-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 255, 0.5);
+  border-radius: 10px;
+}
+
+.registro-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 255, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cliente-registro {
+    padding: 1rem;
+    align-items: flex-start;
+  }
+  
+  .registro-container {
+    padding: 1.5rem;
+    margin: 1rem auto;
+    max-height: calc(100vh - 2rem);
+  }
+  
+  .registro-container h2 {
+    font-size: 1.5rem;
+  }
+}
+

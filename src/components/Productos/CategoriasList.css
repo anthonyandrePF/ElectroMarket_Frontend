@@ -1,0 +1,304 @@
+/* Contenedor principal */
+.categorias-container {
+  padding: 20px;
+  max-width: 1050px;
+  margin: auto;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.categorias-container h2 {
+  margin-bottom: 15px;
+  color: #00e0ff;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Búsqueda */
+.categorias-search {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e0e6f0;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.categorias-search:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Tabla */
+.tabla-categorias {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabla-categorias thead {
+  background: rgba(0, 255, 255, 0.1);
+  color: #00e0ff;
+  border-bottom: 2px solid rgba(0, 255, 255, 0.25);
+}
+
+.tabla-categorias th,
+.tabla-categorias td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+  color: #e0e6f0;
+}
+
+.tabla-categorias tr:hover td {
+  background-color: rgba(0, 255, 255, 0.05);
+}
+
+/* Botones */
+.btn-crear {
+  background: rgba(0, 255, 150, 0.15);
+  color: #00ffb2;
+  border: 1px solid rgba(0, 255, 150, 0.4);
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  margin-bottom: 15px;
+}
+
+.btn-crear:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(0, 255, 150, 0.3);
+  background: rgba(0, 255, 150, 0.25);
+}
+
+.btn-editar {
+  background: rgba(255, 200, 0, 0.15);
+  color: #ffd24c;
+  border: 1px solid rgba(255, 200, 0, 0.4);
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 6px;
+  transition: all 0.3s ease;
+}
+
+.btn-editar:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(255, 200, 0, 0.3);
+}
+
+.btn-delete {
+  background: rgba(255, 100, 100, 0.15);
+  color: #ff6666;
+  border: 1px solid rgba(255, 100, 100, 0.4);
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(255, 100, 100, 0.3);
+}
+
+/* Modal */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  box-sizing: border-box;
+  animation: fade-in 0.2s ease-in-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-form-card,
+.modal-delete-card {
+  background: rgba(25, 30, 50, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  padding: 30px;
+  width: 95%;
+  max-width: 500px;
+  max-height: 85vh;
+  border-radius: 14px;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.35);
+  animation: slide-up 0.25s ease-out;
+  overflow-y: auto;
+  z-index: 10000;
+  position: relative;
+  margin: auto;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-form-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #00e0ff;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+  font-size: 20px;
+}
+
+.modal-delete-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #ff6666;
+  text-shadow: 0 0 8px rgba(255, 100, 100, 0.4);
+  font-size: 20px;
+}
+
+/* Formulario */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #a0acc5;
+}
+
+.form-group input {
+  padding: 8px;
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 6px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e0e6f0;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-group input.input-error {
+  border: 2px solid #ff6666 !important;
+  background-color: rgba(255, 100, 100, 0.1) !important;
+}
+
+.error-message {
+  color: #ff6666;
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* Acciones modal */
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.btn-save {
+  background: rgba(0, 255, 150, 0.15);
+  color: #00ffb2;
+  border: 1px solid rgba(0, 255, 150, 0.4);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 255, 150, 0.3);
+  background: rgba(0, 255, 150, 0.25);
+}
+
+.btn-close {
+  background: rgba(255, 255, 255, 0.05);
+  color: #b0b8c5;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
+}
+
+.btn-delete-confirm {
+  background: rgba(255, 100, 100, 0.15);
+  color: #ff6666;
+  border: 1px solid rgba(255, 100, 100, 0.4);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-delete-confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(255, 100, 100, 0.3);
+  background: rgba(255, 100, 100, 0.25);
+}
+
+/* Mensajes */
+.mensaje-carga,
+.mensaje-error {
+  padding: 15px;
+  text-align: center;
+  margin: 20px 0;
+  border-radius: 6px;
+  color: #e0e6f0;
+}
+
+.mensaje-carga {
+  background: rgba(0, 255, 150, 0.15);
+  border: 1px solid rgba(0, 255, 150, 0.3);
+}
+
+.mensaje-error {
+  background: rgba(255, 100, 100, 0.15);
+  border: 1px solid rgba(255, 100, 100, 0.3);
+}
+
+/* Modal delete */
+.modal-delete-card p {
+  color: #e0e6f0;
+  margin-bottom: 20px;
+  font-size: 14px;
+}

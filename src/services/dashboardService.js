@@ -48,5 +48,17 @@ export const dashboardService = {
       console.error('❌ Error en getProductosMasVendidos:', error);
       throw error;
     }
+  },
+
+  getProductosBajoStock: async () => {
+    try {
+      console.log('📡 Haciendo request a /dashboard/productos-bajo-stock');
+      const response = await api.get('/dashboard/productos-bajo-stock');
+      console.log('✅ Response de productos bajo stock:', response.data);
+      return response.data;
+    } catch (error) {
+      console.error('❌ Error en getProductosBajoStock:', error);
+      throw error;
+    }
   }
 };
